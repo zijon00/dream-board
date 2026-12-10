@@ -436,10 +436,10 @@ function setupEventListeners() {
     tab.addEventListener("click", () => {
       catTabs.forEach(t => {
         t.classList.remove("active-tab", "bg-purple-600", "text-white");
-        t.classList.add("text-slate-400");
+        t.classList.add("text-slate-500");
       });
       tab.classList.add("active-tab", "bg-purple-600", "text-white");
-      tab.classList.remove("text-slate-400");
+      tab.classList.remove("text-slate-500");
       activeCategory = tab.dataset.cat;
       renderDreams();
     });
@@ -453,15 +453,15 @@ function setupEventListeners() {
 
   viewGridBtn.addEventListener("click", () => {
     currentView = "grid";
-    viewGridBtn.classList.add("text-purple-400", "bg-slate-800");
-    viewListBtn.classList.remove("text-purple-400", "bg-slate-800");
+    viewGridBtn.classList.add("text-purple-400", "bg-slate-100");
+    viewListBtn.classList.remove("text-purple-400", "bg-slate-100");
     renderDreams();
   });
 
   viewListBtn.addEventListener("click", () => {
     currentView = "list";
-    viewListBtn.classList.add("text-purple-400", "bg-slate-800");
-    viewGridBtn.classList.remove("text-purple-400", "bg-slate-800");
+    viewListBtn.classList.add("text-purple-400", "bg-slate-100");
+    viewGridBtn.classList.remove("text-purple-400", "bg-slate-100");
     renderDreams();
   });
 
@@ -476,11 +476,11 @@ function setupEventListeners() {
   mediaTabs.forEach(tab => {
     tab.addEventListener("click", () => {
       mediaTabs.forEach(t => {
-        t.classList.remove("border-purple-500", "text-purple-300");
-        t.classList.add("border-transparent", "text-slate-400");
+        t.classList.remove("border-purple-500", "text-violet-600");
+        t.classList.add("border-transparent", "text-slate-500");
       });
-      tab.classList.add("border-purple-500", "text-purple-300");
-      tab.classList.remove("border-transparent", "text-slate-400");
+      tab.classList.add("border-purple-500", "text-violet-600");
+      tab.classList.remove("border-transparent", "text-slate-500");
 
       tabContents.forEach(c => c.classList.add("hidden"));
       document.getElementById(tab.dataset.tab).classList.remove("hidden");
@@ -491,14 +491,14 @@ function setupEventListeners() {
   dropzone.addEventListener("click", () => fileInput.click());
   dropzone.addEventListener("dragover", (e) => {
     e.preventDefault();
-    dropzone.classList.add("border-purple-500", "bg-purple-950/20");
+    dropzone.classList.add("border-purple-500", "bg-violet-50/20");
   });
   dropzone.addEventListener("dragleave", () => {
-    dropzone.classList.remove("border-purple-500", "bg-purple-950/20");
+    dropzone.classList.remove("border-purple-500", "bg-violet-50/20");
   });
   dropzone.addEventListener("drop", (e) => {
     e.preventDefault();
-    dropzone.classList.remove("border-purple-500", "bg-purple-950/20");
+    dropzone.classList.remove("border-purple-500", "bg-violet-50/20");
     if (e.dataTransfer.files.length > 0) {
       handleFileUpload(e.dataTransfer.files[0]);
     }
@@ -595,10 +595,10 @@ function setupEventListeners() {
     tab.addEventListener("click", () => {
       plannerYearTabs.forEach(t => {
         t.classList.remove("bg-amber-600", "text-white");
-        t.classList.add("text-slate-400");
+        t.classList.add("text-slate-500");
       });
       tab.classList.add("bg-amber-600", "text-white");
-      tab.classList.remove("text-slate-400");
+      tab.classList.remove("text-slate-500");
       plannerYearFilter = tab.dataset.year;
       renderBudgetPlannerList();
     });
@@ -650,10 +650,10 @@ function setupEventListeners() {
     tab.addEventListener("click", () => {
       plannerSubtabs.forEach(t => {
         t.classList.remove("bg-amber-600", "text-white");
-        t.classList.add("bg-slate-900", "text-slate-400");
+        t.classList.add("bg-white", "text-slate-500");
       });
       tab.classList.add("bg-amber-600", "text-white");
-      tab.classList.remove("bg-slate-900", "text-slate-400");
+      tab.classList.remove("bg-white", "text-slate-500");
       const target = tab.dataset.subtab;
       plannerSubpanels.forEach(p => p.classList.add("hidden"));
       document.getElementById(`planner-tab-${target}`)?.classList.remove("hidden");
@@ -817,7 +817,7 @@ function renderDreamCard(dream) {
     }
   } else {
     mediaHtml = `
-      <div class="w-full h-56 bg-slate-900 flex flex-col items-center justify-center text-slate-600 rounded-t-2xl">
+      <div class="w-full h-56 bg-white flex flex-col items-center justify-center text-slate-600 rounded-t-2xl">
         <i class="fa-regular fa-image text-4xl mb-2"></i>
         <span class="text-xs">사진 또는 영상을 추가하세요</span>
       </div>
@@ -825,7 +825,7 @@ function renderDreamCard(dream) {
   }
 
   const completedBadge = dream.is_completed
-    ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center space-x-1">
+    ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-700 border border-amber-200 flex items-center space-x-1">
         <i class="fa-solid fa-sparkles"></i> <span>달성 완료 (${dream.completed_at || ""})</span>
        </span>`
     : "";
@@ -836,15 +836,15 @@ function renderDreamCard(dream) {
   if (ddayInfo) {
     if (ddayInfo.isPassed && !dream.is_completed) {
       ddayBadge = `
-        <button type="button" onclick="event.stopPropagation(); window.openDreamModal('${dream.id}', true)" class="px-2 py-0.5 rounded-md text-[11px] font-semibold border bg-slate-900/90 hover:bg-slate-800 text-amber-200 border-amber-500/40 flex items-center space-x-1 shadow-sm transition">
+        <button type="button" onclick="event.stopPropagation(); window.openDreamModal('${dream.id}', true)" class="px-2 py-0.5 rounded-md text-[11px] font-semibold border bg-slate-50 hover:bg-slate-100 text-amber-700 border-amber-200 flex items-center space-x-1 shadow-sm transition">
           <i class="fa-solid fa-rotate-right text-[10px] text-amber-400"></i>
           <span>${ddayInfo.text}</span>
         </button>
       `;
     } else if (!ddayInfo.isPassed) {
       const badgeColor = ddayInfo.isUrgent
-        ? "bg-amber-950/80 text-amber-300 border-amber-600/60 animate-pulse"
-        : "bg-indigo-950/80 text-indigo-300 border-indigo-700/60";
+        ? "bg-amber-50/80 text-amber-700 border-amber-300 animate-pulse"
+        : "bg-indigo-50/80 text-indigo-600 border-indigo-200";
       ddayBadge = `
         <span class="px-2 py-0.5 rounded-md text-[11px] font-black border ${badgeColor} flex items-center space-x-1 shadow-sm">
           <i class="fa-regular fa-hourglass-half text-[10px]"></i>
@@ -860,19 +860,19 @@ function renderDreamCard(dream) {
     const saved = dream.savedAmount || 0;
     const pct = Math.min(100, Math.round((saved / dream.estimated_budget) * 100));
     budgetHtml = `
-      <div class="space-y-1.5 py-2 px-3 rounded-xl bg-slate-900/80 border border-slate-800">
+      <div class="space-y-1.5 py-2 px-3 rounded-xl bg-white border border-slate-200">
         <div class="flex items-center justify-between text-xs">
-          <span class="text-slate-400 flex items-center space-x-1">
+          <span class="text-slate-500 flex items-center space-x-1">
             <i class="fa-solid fa-won-sign text-amber-400"></i>
             <span>목표 예산</span>
           </span>
-          <span class="font-bold text-amber-300">${formatKoreanCurrency(dream.estimated_budget)}</span>
+          <span class="font-bold text-amber-700">${formatKoreanCurrency(dream.estimated_budget)}</span>
         </div>
         ${saved > 0 ? `
-          <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+          <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
             <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-amber-400" style="width: ${pct}%"></div>
           </div>
-          <div class="flex justify-between text-[10px] text-emerald-300 font-semibold">
+          <div class="flex justify-between text-[10px] text-emerald-700 font-semibold">
             <span>준비됨: ${formatKoreanCurrency(saved)}</span>
             <span>${pct}% 달성</span>
           </div>
@@ -882,25 +882,25 @@ function renderDreamCard(dream) {
   }
 
   return `
-    <div class="glow-card glass-panel rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-800/80 hover:border-purple-500/40 relative">
+    <div class="glow-card glass-panel rounded-2xl overflow-hidden flex flex-col justify-between group border border-slate-200 hover:border-purple-500/40 relative">
       <div>
         <!-- Media container with badge overlay -->
         <div class="relative overflow-hidden cursor-pointer" onclick="openMediaModal('${dream.id}')">
           ${mediaHtml}
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-60"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/30 via-transparent to-transparent opacity-60"></div>
           
           <!-- Category badge, Year tag & D-Day -->
           <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5 pr-10">
-            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider text-white bg-gradient-to-r ${cat.color} shadow-md">
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider text-slate-900 bg-gradient-to-r ${cat.color} shadow-md">
               ${cat.label}
             </span>
-            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-900/85 text-slate-200 border border-slate-700">${yearTag}</span>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white/95 text-slate-700 border border-slate-200">${yearTag}</span>
             ${ddayBadge}
             ${completedBadge}
           </div>
 
           <!-- Quick Media Edit Button -->
-          <button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-900/80 hover:bg-purple-600 text-white flex items-center justify-center text-xs transition shadow-lg opacity-80 group-hover:opacity-100" title="사진/영상 관리">
+          <button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white hover:bg-purple-600 text-white flex items-center justify-center text-xs transition shadow-lg opacity-80 group-hover:opacity-100" title="사진/영상 관리">
             <i class="fa-solid fa-camera"></i>
           </button>
         </div>
@@ -908,7 +908,7 @@ function renderDreamCard(dream) {
         <!-- Content -->
         <div class="p-5 space-y-3">
           <div class="flex items-start justify-between">
-            <h3 class="text-base sm:text-lg font-bold text-white tracking-tight leading-snug hover:text-purple-300 transition cursor-pointer" onclick="openDreamModal('${dream.id}')">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-snug hover:text-violet-600 transition cursor-pointer" onclick="openDreamModal('${dream.id}')">
               ${dream.title}
             </h3>
             <button onclick="toggleDreamComplete('${dream.id}')" class="text-slate-500 hover:text-amber-400 text-xl ml-2 transition" title="달성 체크">
@@ -917,14 +917,14 @@ function renderDreamCard(dream) {
           </div>
 
           ${dream.whyNote ? `
-            <p class="text-[11px] text-indigo-300 font-medium flex items-start space-x-1.5">
+            <p class="text-[11px] text-indigo-600 font-medium flex items-start space-x-1.5">
               <i class="fa-solid fa-heart text-rose-400 mt-0.5 shrink-0"></i>
               <span>${dream.whyNote}</span>
             </p>
           ` : ''}
 
           ${dream.vivid_description ? `
-            <p class="text-xs sm:text-sm text-slate-300 line-clamp-3 leading-relaxed font-light">
+            <p class="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed font-light">
               ${dream.vivid_description}
             </p>
           ` : ''}
@@ -932,7 +932,7 @@ function renderDreamCard(dream) {
           ${budgetHtml}
 
           ${dream.affirmation ? `
-            <div class="p-2.5 rounded-xl bg-purple-950/30 border border-purple-800/30 text-purple-200 text-xs italic flex items-center space-x-2">
+            <div class="p-2.5 rounded-xl bg-violet-50/80 border border-violet-200 text-violet-700 text-xs italic flex items-center space-x-2">
               <i class="fa-solid fa-quote-left text-[10px] text-purple-400 opacity-60"></i>
               <span class="line-clamp-2">${dream.affirmation}</span>
             </div>
@@ -941,17 +941,17 @@ function renderDreamCard(dream) {
       </div>
 
       <!-- Footer / Meta -->
-      <div class="px-5 py-3.5 border-t border-slate-800/60 bg-slate-900/40 flex items-center justify-between text-xs text-slate-400">
+      <div class="px-5 py-3.5 border-t border-slate-200 bg-slate-50/80 flex items-center justify-between text-xs text-slate-500">
         <span class="flex items-center space-x-1" title="달성 시한 / 목표일">
           <i class="fa-regular fa-clock text-purple-400"></i>
           <span>${dream.deadline || dream.target_date || '시한 미정'}</span>
         </span>
         <div class="flex items-center space-x-3">
-          <button onclick="openMediaModal('${dream.id}')" class="hover:text-purple-300 transition flex items-center space-x-1">
+          <button onclick="openMediaModal('${dream.id}')" class="hover:text-violet-600 transition flex items-center space-x-1">
             <i class="fa-regular fa-images"></i>
             <span>${dream.media_history ? dream.media_history.length : 0}</span>
           </button>
-          <button onclick="openDreamModal('${dream.id}')" class="hover:text-white transition">
+          <button onclick="openDreamModal('${dream.id}')" class="hover:text-slate-900 transition">
             <i class="fa-regular fa-pen-to-square"></i>
           </button>
           <button onclick="deleteDream('${dream.id}')" class="hover:text-red-400 transition">
@@ -1133,14 +1133,14 @@ function renderMediaHistory(dream) {
   mediaHistoryGrid.innerHTML = dream.media_history.map(m => {
     const isPrimary = dream.primary_media && dream.primary_media.id === m.id;
     return `
-      <div onclick="setPrimaryMedia('${m.id}')" class="relative group cursor-pointer flex-shrink-0 w-24 h-24 rounded-xl overflow-hidden border-2 transition ${isPrimary ? 'border-purple-500 ring-2 ring-purple-500/50' : 'border-slate-800 hover:border-slate-600'}">
+      <div onclick="setPrimaryMedia('${m.id}')" class="relative group cursor-pointer flex-shrink-0 w-24 h-24 rounded-xl overflow-hidden border-2 transition ${isPrimary ? 'border-purple-500 ring-2 ring-purple-500/50' : 'border-slate-200 hover:border-slate-300'}">
         <img src="${m.thumbnail_url || m.url}" class="w-full h-full object-cover" />
         ${isPrimary ? `
           <div class="absolute top-1 right-1 w-5 h-5 rounded-full bg-purple-600 text-white flex items-center justify-center text-[10px]">
             <i class="fa-solid fa-check"></i>
           </div>
         ` : ''}
-        <div class="absolute inset-x-0 bottom-0 bg-black/70 p-1 text-[9px] text-center text-slate-300 truncate">
+        <div class="absolute inset-x-0 bottom-0 bg-black/70 p-1 text-[9px] text-center text-slate-600 truncate">
           ${m.source}
         </div>
       </div>
@@ -1392,7 +1392,7 @@ async function performWebSearch() {
 
   if (results.length === 0) {
     searchResultsGrid.innerHTML = `
-      <div class="col-span-2 sm:col-span-3 text-center py-8 text-xs text-slate-400">
+      <div class="col-span-2 sm:col-span-3 text-center py-8 text-xs text-slate-500">
         "${query}"에 대한 검색 결과가 없습니다. 다른 키워드(예: 영문 또는 간단한 단어)로 검색해 보세요.
       </div>
     `;
@@ -1403,7 +1403,7 @@ async function performWebSearch() {
     const safeUrl = item.url.replace(/'/g, "\\'").replace(/"/g, "&quot;");
     const safeTitle = item.title.replace(/'/g, "\\'").replace(/"/g, "&quot;");
     return `
-      <div onclick="window.selectWebMedia('${safeUrl}', '${safeTitle}')" class="group relative aspect-video rounded-xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-purple-500 cursor-pointer transition">
+      <div onclick="window.selectWebMedia('${safeUrl}', '${safeTitle}')" class="group relative aspect-video rounded-xl overflow-hidden bg-white border border-slate-200 hover:border-purple-500 cursor-pointer transition">
         <img src="${item.url}" alt="${safeTitle}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy" onerror="this.parentElement.style.display='none'" />
         <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
           <span class="px-2.5 py-1 rounded-lg bg-purple-600 text-white text-[11px] font-bold">선택하기</span>
@@ -1865,9 +1865,9 @@ function updatePlannerTotalPreview() {
   if (simResultBox) {
     const baseMonthly = Math.max(0, parseInt(simMonthlySavingInput?.value || userProfileData.monthlySavingCapacity || 0, 10) || 0);
     if (remainingTotal <= 0) {
-      simResultBox.innerHTML = `<span class="text-emerald-300 font-bold">🎉 선택된 목표 예산을 이미 100% 준비하셨습니다!</span>`;
+      simResultBox.innerHTML = `<span class="text-emerald-700 font-bold">🎉 선택된 목표 예산을 이미 100% 준비하셨습니다!</span>`;
     } else if (baseMonthly + simDeltaIncome <= 0) {
-      simResultBox.innerHTML = `<span class="text-slate-400">월 저축 여력을 입력하시면 예상 달성 기간을 계산해 드립니다.</span>`;
+      simResultBox.innerHTML = `<span class="text-slate-500">월 저축 여력을 입력하시면 예상 달성 기간을 계산해 드립니다.</span>`;
     } else {
       const baseMonths = baseMonthly > 0 ? Math.ceil(remainingTotal / baseMonthly) : null;
       const boostedMonths = Math.ceil(remainingTotal / (baseMonthly + simDeltaIncome));
@@ -1878,10 +1878,10 @@ function updatePlannerTotalPreview() {
 
       simResultBox.innerHTML = `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-          <span>월 저축+추가수입 <strong class="text-indigo-300">${formatKoreanCurrency(baseMonthly + simDeltaIncome)}</strong> 기준:</span>
-          <span class="font-bold text-amber-300 text-sm">약 ${boostedMonths}개월 (${ym} 달성 예상)</span>
+          <span>월 저축+추가수입 <strong class="text-indigo-600">${formatKoreanCurrency(baseMonthly + simDeltaIncome)}</strong> 기준:</span>
+          <span class="font-bold text-amber-700 text-sm">약 ${boostedMonths}개월 (${ym} 달성 예상)</span>
         </div>
-        ${simDeltaIncome > 0 && savedMonths > 0 ? `<div class="mt-1 text-emerald-300 font-semibold">✨ 추가 수입 ${formatKoreanCurrency(simDeltaIncome)}으로 꿈이 <strong>${savedMonths}개월</strong> 더 앞당겨집니다!</div>` : ''}
+        ${simDeltaIncome > 0 && savedMonths > 0 ? `<div class="mt-1 text-emerald-700 font-semibold">✨ 추가 수입 ${formatKoreanCurrency(simDeltaIncome)}으로 꿈이 <strong>${savedMonths}개월</strong> 더 앞당겨집니다!</div>` : ''}
       `;
     }
   }
@@ -1934,7 +1934,7 @@ function renderBudgetPlannerList() {
 
   if (dreams.length === 0) {
     budgetListContainer.innerHTML = `
-      <div class="text-center py-10 text-slate-400 text-xs sm:text-sm">
+      <div class="text-center py-10 text-slate-500 text-xs sm:text-sm">
         아직 작성된 꿈이 없습니다. 먼저 꿈을 자유롭게 등록해 보세요!
       </div>
     `;
@@ -1943,7 +1943,7 @@ function renderBudgetPlannerList() {
 
   if (list.length === 0) {
     budgetListContainer.innerHTML = `
-      <div class="text-center py-10 text-amber-300/80 text-xs sm:text-sm">
+      <div class="text-center py-10 text-amber-700 text-xs sm:text-sm">
         해당 조건의 미완료 꿈 항목이 없습니다! ✨
       </div>
     `;
@@ -1951,11 +1951,11 @@ function renderBudgetPlannerList() {
   }
 
   const catLabels = {
-    DO: { label: "🏃 하고 싶은 것", cls: "bg-indigo-950 text-indigo-300 border-indigo-800" },
-    HAVE: { label: "💎 갖고 싶은 것", cls: "bg-purple-950 text-purple-300 border-purple-800" },
-    GIVE: { label: "💝 해주고 싶은 것", cls: "bg-rose-950 text-rose-300 border-rose-800" },
-    GO: { label: "✈️ 가고 싶은 곳", cls: "bg-emerald-950 text-emerald-300 border-emerald-800" },
-    BE: { label: "🌟 되고 싶은 사람", cls: "bg-pink-950 text-pink-300 border-pink-800" }
+    DO: { label: "🏃 하고 싶은 것", cls: "bg-indigo-50 text-indigo-600 border-indigo-200" },
+    HAVE: { label: "💎 갖고 싶은 것", cls: "bg-violet-50 text-violet-600 border-violet-200" },
+    GIVE: { label: "💝 해주고 싶은 것", cls: "bg-rose-50 text-rose-700 border-rose-200" },
+    GO: { label: "✈️ 가고 싶은 곳", cls: "bg-emerald-50 text-emerald-700 border-emerald-800" },
+    BE: { label: "🌟 되고 싶은 사람", cls: "bg-pink-50 text-pink-700 border-pink-200" }
   };
 
   budgetListContainer.innerHTML = list.map(d => {
@@ -1966,19 +1966,19 @@ function renderBudgetPlannerList() {
     const savedStr = draft.savedAmount > 0 ? draft.savedAmount : "";
 
     return `
-      <div class="p-3.5 sm:p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-3">
+      <div class="p-3.5 sm:p-4 rounded-xl bg-white border border-slate-200 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div class="flex items-center space-x-2 min-w-0">
             <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${cat.cls} shrink-0">${cat.label}</span>
-            <h4 class="text-sm font-bold text-white truncate">${d.title}</h4>
+            <h4 class="text-sm font-bold text-slate-900 truncate">${d.title}</h4>
           </div>
           <!-- Price/Cost Search Buttons -->
           <div class="flex items-center space-x-1.5 shrink-0">
-            <button type="button" onclick="window.searchPriceForDream('${safeTitle}', 'naver')" class="px-2.5 py-1.5 rounded-lg bg-emerald-950/70 hover:bg-emerald-900 text-emerald-300 border border-emerald-700/50 text-[11px] font-semibold transition flex items-center space-x-1">
+            <button type="button" onclick="window.searchPriceForDream('${safeTitle}', 'naver')" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-semibold transition flex items-center space-x-1">
               <i class="fa-solid fa-magnifying-glass"></i>
               <span>네이버 가격</span>
             </button>
-            <button type="button" onclick="window.searchPriceForDream('${safeTitle}', 'google')" class="px-2.5 py-1.5 rounded-lg bg-sky-950/70 hover:bg-sky-900 text-sky-300 border border-sky-700/50 text-[11px] font-semibold transition flex items-center space-x-1">
+            <button type="button" onclick="window.searchPriceForDream('${safeTitle}', 'google')" class="px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-[11px] font-semibold transition flex items-center space-x-1">
               <i class="fa-brands fa-google"></i>
               <span>구글 비용 검색</span>
             </button>
@@ -1988,29 +1988,29 @@ function renderBudgetPlannerList() {
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div>
             <div class="flex items-center justify-between mb-1">
-              <span class="text-[11px] text-slate-400">목표 예산 (원)</span>
-              <span id="planner-korean-${d.id}" class="text-[11px] font-bold text-amber-300">${formatKoreanCurrency(draft.estimated_budget)}</span>
+              <span class="text-[11px] text-slate-500">목표 예산 (원)</span>
+              <span id="planner-korean-${d.id}" class="text-[11px] font-bold text-amber-700">${formatKoreanCurrency(draft.estimated_budget)}</span>
             </div>
             <input type="number" min="0" step="10000" value="${valStr}" placeholder="예: 1500000"
               oninput="window.onPlannerBudgetInput('${d.id}', this.value)"
-              class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 focus:border-amber-500 outline-none text-base sm:text-sm text-white" />
+              class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 focus:border-amber-500 outline-none text-base sm:text-sm text-slate-900" />
           </div>
           <div>
             <div class="flex items-center justify-between mb-1">
-              <span class="text-[11px] text-slate-400">현재 준비됨 (원)</span>
-              <span id="planner-saved-korean-${d.id}" class="text-[11px] font-bold text-emerald-300">${formatKoreanCurrency(draft.savedAmount)}</span>
+              <span class="text-[11px] text-slate-500">현재 준비됨 (원)</span>
+              <span id="planner-saved-korean-${d.id}" class="text-[11px] font-bold text-emerald-700">${formatKoreanCurrency(draft.savedAmount)}</span>
             </div>
             <input type="number" min="0" step="10000" value="${savedStr}" placeholder="예: 300000"
               oninput="window.onPlannerSavedInput('${d.id}', this.value)"
-              class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 focus:border-emerald-500 outline-none text-base sm:text-sm text-white" />
+              class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 focus:border-emerald-500 outline-none text-base sm:text-sm text-slate-900" />
           </div>
           <div>
             <div class="mb-1">
-              <span class="text-[11px] text-slate-400">예산 메모 / 자금 계획</span>
+              <span class="text-[11px] text-slate-500">예산 메모 / 자금 계획</span>
             </div>
             <input type="text" value="${(draft.budget_notes || '').replace(/"/g, '&quot;')}" placeholder="예: 매월 50만 적립"
               oninput="window.onPlannerNotesInput('${d.id}', this.value)"
-              class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 focus:border-amber-500 outline-none text-base sm:text-sm text-white" />
+              class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 focus:border-amber-500 outline-none text-base sm:text-sm text-slate-900" />
           </div>
         </div>
       </div>
@@ -2206,9 +2206,9 @@ function renderMyWhyBanner() {
     ? userProfileData.myWhy
     : ["나의 첫 번째 Why를 적어보세요"];
   myWhyList.innerHTML = whys.slice(0, 3).map((txt, idx) => `
-    <div class="p-2.5 rounded-xl bg-slate-900/70 border border-purple-500/20 flex items-start space-x-2">
-      <span class="w-5 h-5 rounded-full bg-purple-600/40 text-purple-200 text-[10px] font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
-      <span class="leading-snug text-slate-200">${txt || "아직 작성되지 않음"}</span>
+    <div class="p-2.5 rounded-xl bg-slate-50 border border-violet-200 flex items-start space-x-2">
+      <span class="w-5 h-5 rounded-full bg-violet-100 text-violet-700 text-[10px] font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+      <span class="leading-snug text-slate-700">${txt || "아직 작성되지 않음"}</span>
     </div>
   `).join("");
 }
@@ -2260,7 +2260,7 @@ function renderInspirationChips(cat) {
   const qs = INSPIRATION_QUESTIONS[cat] || INSPIRATION_QUESTIONS.DO;
   inspirationChips.innerHTML = qs.map(q => {
     const safeQ = q.replace(/'/g, "\\'");
-    return `<button type="button" onclick="window.applyInspirationChip('${safeQ}')" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-indigo-950/60 hover:bg-indigo-900 border border-indigo-500/30 text-[11px] text-indigo-200 transition shrink-0">${q}</button>`;
+    return `<button type="button" onclick="window.applyInspirationChip('${safeQ}')" class="whitespace-nowrap px-3 py-1.5 rounded-full bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-[11px] text-indigo-700 transition shrink-0">${q}</button>`;
   }).join("");
 }
 
@@ -2352,20 +2352,20 @@ function renderDream100List() {
   if (dream100Counter) dream100Counter.textContent = `${dream100List.length} / 100`;
 
   if (dream100List.length === 0) {
-    dream100ListEl.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">아직 적은 꿈이 없습니다. 마음 가는 대로 한 줄씩 적어보세요!</div>`;
+    dream100ListEl.innerHTML = `<div class="text-center py-8 text-xs text-slate-500">아직 적은 꿈이 없습니다. 마음 가는 대로 한 줄씩 적어보세요!</div>`;
     return;
   }
 
   const icons = { DO: "🏃", HAVE: "💎", GIVE: "💝", GO: "✈️", BE: "🌟" };
   dream100ListEl.innerHTML = dream100List.map((item, idx) => `
-    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-900/80 border border-slate-800">
+    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-slate-200">
       <div class="flex items-center space-x-2 min-w-0">
         <span class="text-sm shrink-0">${icons[item.category] || "✨"}</span>
-        <span class="text-xs sm:text-sm text-slate-200 truncate ${item.promoted ? 'line-through text-slate-500' : ''}">${item.title}</span>
+        <span class="text-xs sm:text-sm text-slate-700 truncate ${item.promoted ? 'line-through text-slate-500' : ''}">${item.title}</span>
       </div>
       <div class="flex items-center space-x-1.5 shrink-0">
         ${item.promoted
-          ? `<span class="px-2 py-1 rounded-lg bg-emerald-950/60 text-emerald-300 text-[10px] font-bold">승격됨</span>`
+          ? `<span class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[10px] font-bold">승격됨</span>`
           : `<button type="button" onclick="window.promoteDream100Item(${idx})" class="px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-bold transition">✨ 카드 승격</button>`
         }
         <button type="button" onclick="window.deleteDream100Item(${idx})" class="p-1.5 text-slate-500 hover:text-rose-400 text-xs">
@@ -2430,7 +2430,7 @@ function switchMainView(viewName) {
   mobileNavBtns.forEach(btn => {
     const active = btn.dataset.nav === viewName;
     btn.classList.toggle("text-purple-400", active);
-    btn.classList.toggle("text-slate-400", !active);
+    btn.classList.toggle("text-slate-500", !active);
   });
 }
 
@@ -2439,9 +2439,9 @@ function renderFutureDiaryList() {
   const diaryDreams = dreams.filter(d => d.futureDiary && d.futureDiary.content);
   if (diaryDreams.length === 0) {
     futureDiaryList.innerHTML = `
-      <div class="col-span-full text-center py-16 px-4 glass-panel rounded-2xl border border-slate-800">
+      <div class="col-span-full text-center py-16 px-4 glass-panel rounded-2xl border border-slate-200">
         <i class="fa-solid fa-book-open text-3xl text-emerald-400/60 mb-3"></i>
-        <p class="text-sm font-bold text-slate-300">아직 작성된 미래 일기가 없습니다</p>
+        <p class="text-sm font-bold text-slate-600">아직 작성된 미래 일기가 없습니다</p>
         <p class="text-xs text-slate-500 mt-1">꿈이 이미 이루어진 미래의 하루를 현재형으로 먼저 살아보세요.</p>
       </div>
     `;
@@ -2451,15 +2451,15 @@ function renderFutureDiaryList() {
   futureDiaryList.innerHTML = diaryDreams.map(d => `
     <div class="glass-panel rounded-2xl p-5 border border-emerald-500/25 space-y-3">
       <div class="flex items-center justify-between">
-        <span class="px-2.5 py-1 rounded-lg bg-emerald-950/70 text-emerald-300 border border-emerald-700/50 text-xs font-bold">
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
           📅 ${d.futureDiary.date || '미래의 어느 날'} · ${d.futureDiary.weather || '맑음'}
         </span>
-        <button onclick="window.openDiaryModal('${d.id}')" class="text-xs text-slate-400 hover:text-white">
+        <button onclick="window.openDiaryModal('${d.id}')" class="text-xs text-slate-500 hover:text-slate-900">
           <i class="fa-regular fa-pen-to-square"></i> 수정
         </button>
       </div>
-      <h3 class="text-base font-bold text-white">✨ ${d.title}</h3>
-      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed whitespace-pre-line">${d.futureDiary.content}</p>
+      <h3 class="text-base font-bold text-slate-900">✨ ${d.title}</h3>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line">${d.futureDiary.content}</p>
     </div>
   `).join("");
 }
@@ -2692,9 +2692,9 @@ function renderPfIncomeSummary() {
 
   if (pfIncomeSummary) {
     pfIncomeSummary.innerHTML = `
-      <span>예상 연간 총수입: <strong class="text-amber-300">${formatKoreanCurrency(totalEstAnnual)}</strong></span>
+      <span>예상 연간 총수입: <strong class="text-amber-700">${formatKoreanCurrency(totalEstAnnual)}</strong></span>
       <span class="mx-2 text-slate-600">|</span>
-      <span>연결된 ${plan.yearBucket} 꿈 잔여예산: <strong class="text-purple-300">${formatKoreanCurrency(bucketBudget)}</strong> (${bucketDreams.length}건)</span>
+      <span>연결된 ${plan.yearBucket} 꿈 잔여예산: <strong class="text-violet-600">${formatKoreanCurrency(bucketBudget)}</strong> (${bucketDreams.length}건)</span>
     `;
   }
 
@@ -2706,7 +2706,7 @@ function renderPfIncomeSummary() {
         const thumb = d.primary_media && d.primary_media.media_type !== "video"
           ? `<img src="${d.primary_media.url}" class="w-6 h-6 rounded object-cover" />`
           : `<span class="w-6 h-6 rounded bg-purple-900/60 flex items-center justify-center text-[10px]">✨</span>`;
-        return `<div class="flex items-center space-x-1.5 px-2 py-1 rounded-lg bg-slate-900 border border-slate-800 shrink-0">${thumb}<span class="text-[11px] text-slate-200 max-w-[90px] truncate">${d.title}</span></div>`;
+        return `<div class="flex items-center space-x-1.5 px-2 py-1 rounded-lg bg-white border border-slate-200 shrink-0">${thumb}<span class="text-[11px] text-slate-700 max-w-[90px] truncate">${d.title}</span></div>`;
       }).join("");
     }
   }
@@ -2720,13 +2720,13 @@ function renderFiscalPlanner() {
   if (pfStatusBadge) {
     if (num < curNum) {
       pfStatusBadge.textContent = "지난 회계연도 (아카이브)";
-      pfStatusBadge.className = "px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-600";
+      pfStatusBadge.className = "px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-300";
     } else if (num === curNum) {
       pfStatusBadge.textContent = "현재 진행 중";
-      pfStatusBadge.className = "px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-700/50";
+      pfStatusBadge.className = "px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200";
     } else {
       pfStatusBadge.textContent = "예정된 미래 계획";
-      pfStatusBadge.className = "px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-950 text-indigo-300 border border-indigo-700/50";
+      pfStatusBadge.className = "px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-600 border border-indigo-200";
     }
   }
 
@@ -2746,32 +2746,32 @@ function renderFiscalPlanner() {
         <span class="text-[10px] text-slate-500 w-7">${idx + 1}레그</span>
         <input type="number" min="0" value="${legs[idx] || ''}" placeholder="0"
           oninput="window.onPfMonthLegInput('${m}', ${idx}, this.value)"
-          class="w-16 px-1.5 py-1 rounded bg-slate-950 border border-slate-800 text-xs text-right text-white outline-none focus:border-amber-500" />
+          class="w-16 px-1.5 py-1 rounded bg-slate-50 border border-slate-200 text-xs text-right text-slate-900 outline-none focus:border-amber-500" />
       </div>
     `).join("");
 
     return `
-      <div class="w-40 shrink-0 p-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
-        <div class="text-xs font-extrabold text-amber-300 text-center pb-1 border-b border-slate-800">${parseInt(m, 10)}월</div>
+      <div class="w-40 shrink-0 p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+        <div class="text-xs font-extrabold text-amber-700 text-center pb-1 border-b border-slate-200">${parseInt(m, 10)}월</div>
         <div class="space-y-1">${legsInputs}</div>
-        <div class="pt-1.5 border-t border-slate-800 space-y-1">
+        <div class="pt-1.5 border-t border-slate-200 space-y-1">
           <div class="flex items-center justify-between gap-1">
-            <span class="text-[10px] text-indigo-300">Q레그</span>
+            <span class="text-[10px] text-indigo-600">Q레그</span>
             <input type="number" min="0" max="20" value="${mData.qLegs || ''}" placeholder="0"
               oninput="window.onPfMonthFieldInput('${m}', 'qLegs', this.value)"
-              class="w-16 px-1.5 py-1 rounded bg-slate-950 border border-slate-800 text-xs text-right text-indigo-200 outline-none" />
+              class="w-16 px-1.5 py-1 rounded bg-slate-50 border border-slate-200 text-xs text-right text-indigo-700 outline-none" />
           </div>
           <div class="flex items-center justify-between gap-1">
-            <span class="text-[10px] text-slate-400">SIDE</span>
+            <span class="text-[10px] text-slate-500">SIDE</span>
             <input type="number" min="0" value="${mData.sidePv || ''}" placeholder="0"
               oninput="window.onPfMonthFieldInput('${m}', 'sidePv', this.value)"
-              class="w-16 px-1.5 py-1 rounded bg-slate-950 border border-slate-800 text-xs text-right text-white outline-none" />
+              class="w-16 px-1.5 py-1 rounded bg-slate-50 border border-slate-200 text-xs text-right text-slate-900 outline-none" />
           </div>
           <div>
-            <span class="text-[10px] text-emerald-300 block mb-0.5">예상 월수입(원)</span>
+            <span class="text-[10px] text-emerald-700 block mb-0.5">예상 월수입(원)</span>
             <input type="number" min="0" step="100000" value="${mData.estIncome || ''}" placeholder="0"
               oninput="window.onPfMonthFieldInput('${m}', 'estIncome', this.value)"
-              class="w-full px-2 py-1 rounded bg-slate-950 border border-slate-800 text-xs text-right text-emerald-300 font-bold outline-none" />
+              class="w-full px-2 py-1 rounded bg-slate-50 border border-slate-200 text-xs text-right text-emerald-700 font-bold outline-none" />
           </div>
         </div>
       </div>
@@ -2882,13 +2882,13 @@ function renderCore10History() {
   }
 
   core10HistoryList.innerHTML = entries.map(log => `
-    <div onclick="window.selectCore10Week('${log.weekId}')" class="glass-panel rounded-xl p-4 border border-slate-800 hover:border-indigo-500/40 cursor-pointer space-y-2 transition">
+    <div onclick="window.selectCore10Week('${log.weekId}')" class="glass-panel rounded-xl p-4 border border-slate-200 hover:border-indigo-500/40 cursor-pointer space-y-2 transition">
       <div class="flex items-center justify-between">
-        <span class="px-2.5 py-0.5 rounded-full bg-indigo-950 text-indigo-300 border border-indigo-700/50 text-xs font-bold">${log.weekId}</span>
-        <span class="text-[11px] text-slate-400">STP ${log.stpAndConsumerCount?.stp || 0}회 · 케어 ${log.stpAndConsumerCount?.consumerCare || 0}회</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-200 text-xs font-bold">${log.weekId}</span>
+        <span class="text-[11px] text-slate-500">STP ${log.stpAndConsumerCount?.stp || 0}회 · 케어 ${log.stpAndConsumerCount?.consumerCare || 0}회</span>
       </div>
-      ${log.gratitudeAndWhy ? `<p class="text-xs text-slate-200 line-clamp-2">🙏 ${log.gratitudeAndWhy}</p>` : ''}
-      ${log.nextWeekFocus ? `<p class="text-[11px] text-amber-300 line-clamp-1">🎯 ${log.nextWeekFocus}</p>` : ''}
+      ${log.gratitudeAndWhy ? `<p class="text-xs text-slate-700 line-clamp-2">🙏 ${log.gratitudeAndWhy}</p>` : ''}
+      ${log.nextWeekFocus ? `<p class="text-[11px] text-amber-700 line-clamp-1">🎯 ${log.nextWeekFocus}</p>` : ''}
     </div>
   `).join("");
 }
@@ -2919,15 +2919,15 @@ function renderPinTimeline() {
       <div class="glass-panel rounded-2xl p-4 border border-amber-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="space-y-1">
           <div class="flex items-center space-x-2">
-            <span class="px-2.5 py-0.5 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-500/30">${b.label}</span>
-            <span class="text-sm font-bold text-white">${matchedPf ? `🏆 ${matchedPf.targetPin} (${matchedPf.fiscalYear})` : '목표 PIN 미연결'}</span>
+            <span class="px-2.5 py-0.5 rounded-lg bg-amber-500/20 text-amber-700 text-xs font-bold border border-amber-200">${b.label}</span>
+            <span class="text-sm font-bold text-slate-900">${matchedPf ? `🏆 ${matchedPf.targetPin} (${matchedPf.fiscalYear})` : '목표 PIN 미연결'}</span>
           </div>
-          <p class="text-xs text-slate-400">
-            실현 예정 꿈 <strong class="text-purple-300">${bDreams.length}건</strong> · 잔여 필요 예산 <strong class="text-amber-200">${formatKoreanCurrency(bBudget)}</strong>
+          <p class="text-xs text-slate-500">
+            실현 예정 꿈 <strong class="text-violet-600">${bDreams.length}건</strong> · 잔여 필요 예산 <strong class="text-amber-700">${formatKoreanCurrency(bBudget)}</strong>
           </p>
         </div>
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          ${bDreams.slice(0, 4).map(d => `<span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-200 whitespace-nowrap">${d.title}</span>`).join("")}
+          ${bDreams.slice(0, 4).map(d => `<span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] text-slate-700 whitespace-nowrap">${d.title}</span>`).join("")}
         </div>
       </div>
     `;
@@ -2939,20 +2939,20 @@ function renderPinReferenceTable() {
   pinReferenceTable.innerHTML = `
     <table class="w-full text-left border-collapse">
       <thead>
-        <tr class="border-b border-slate-800 text-slate-400">
+        <tr class="border-b border-slate-200 text-slate-500">
           <th class="py-2 pr-3">목표 PIN</th>
           <th class="py-2 px-3">참고 월 평균수입</th>
           <th class="py-2 px-3">참고 연간 보너스</th>
           <th class="py-2 pl-3">달성 기준 요약</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-slate-800/60">
+      <tbody class="divide-y divide-slate-200">
         ${PIN_PRESETS.map(p => `
-          <tr class="hover:bg-slate-900/50">
-            <td class="py-2 pr-3 font-bold text-amber-300 whitespace-nowrap">${p.pin}</td>
-            <td class="py-2 px-3 text-slate-200 whitespace-nowrap">${formatKoreanCurrency(p.monthly)}</td>
-            <td class="py-2 px-3 text-emerald-300 whitespace-nowrap">${formatKoreanCurrency(p.annualBonus)}</td>
-            <td class="py-2 pl-3 text-slate-400">${p.desc}</td>
+          <tr class="hover:bg-slate-50">
+            <td class="py-2 pr-3 font-bold text-amber-700 whitespace-nowrap">${p.pin}</td>
+            <td class="py-2 px-3 text-slate-700 whitespace-nowrap">${formatKoreanCurrency(p.monthly)}</td>
+            <td class="py-2 px-3 text-emerald-700 whitespace-nowrap">${formatKoreanCurrency(p.annualBonus)}</td>
+            <td class="py-2 pl-3 text-slate-500">${p.desc}</td>
           </tr>
         `).join("")}
       </tbody>
