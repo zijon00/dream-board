@@ -721,29 +721,13 @@ function loadDreamsLocally() {
 }
 
 async function fetchDreams() {
-  // 1. First load from LocalStorage for instant mobile loading
+  // Load from LocalStorage for instant offline/guest rendering
   const localData = loadDreamsLocally();
   if (localData && localData.length > 0) {
     dreams = localData;
   }
   updateCounts();
   renderDreams();
-
-  // 2. Fetch server if available (e.g. initial seed or sync)
-  try {
-    const res = await fetch("/api/dreams");
-    if (res.ok) {
-      const serverData = await res.json();
-      if (Array.isArray(serverData) && (!localData || localData.length === 0)) {
-        dreams = serverData;
-        saveDreamsLocally();
-        updateCounts();
-        renderDreams();
-      }
-    }
-  } catch (err) {
-    // If running standalone or offline, already loaded from local
-  }
 }
 
 function updateCounts() {
@@ -1140,7 +1124,7 @@ function renderMediaHistory(dream) {
             <i class="fa-solid fa-check"></i>
           </div>
         ` : ''}
-        <div class="absolute inset-x-0 bottom-0 bg-black/70 p-1 text-[9px] text-center text-slate-600 truncate">
+        <div class="absolute inset-x-0 bottom-0 bg-slate-900/75 p-1 text-[9px] text-center text-white truncate">
           ${m.source}
         </div>
       </div>
@@ -1152,7 +1136,10 @@ async function saveCurrentDreamToFirestore(d) {
   if (currentUser && d) {
     try {
       await setDoc(doc(db, "users", currentUser.uid, "dreams", d.id), d, { merge: true });
-    } catch (err) {}
+    } catch (err) {
+      console.warn("Firestore dream save error:", err);
+      showToast("클라우드 동기화 지연: 로컬에 임시 저장되었습니다.");
+    }
   }
 }
 
@@ -2177,6 +2164,10 @@ async function loadUserProfile(uid) {
     const snap = await getDoc(doc(db, "users", uid));
     if (snap.exists()) {
       userProfileData = { ...userProfileData, ...snap.data() };
+      if (Array.isArray(userProfileData.dream100List)) {
+        dream100List = userProfileData.dream100List;
+        localStorage.setItem(DREAM100_STORAGE_KEY, JSON.stringify(dream100List));
+      }
       localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(userProfileData));
       renderMyWhyBanner();
       updateStreakUI();
@@ -2330,6 +2321,7 @@ function saveDream100Locally() {
   try {
     localStorage.setItem(DREAM100_STORAGE_KEY, JSON.stringify(dream100List));
   } catch {}
+  saveUserProfile({ dream100List: dream100List.slice(0, 100) });
 }
 
 function handleDream100Add(e) {
@@ -2960,6 +2952,96 @@ function renderPinReferenceTable() {
   `;
 }
 
+// Sample Dreams Loader (for first-time users)
+async function loadSampleDreams() {
+  const now = Date.now();
+  const samples = [
+    normalizeDream({
+      id: `dream-sample-${now}-1`,
+      category: "GO",
+      title: "가족과 함께 스위스 융프라우 여행",
+      whyNote: "부모님이 건강하실 때 평생 기억에 남을 웃음을 선물하고 싶다",
+      vivid_description: "새하얀 설산과 맑은 알프스 공기를 마시며 가족 모두 따뜻한 코코아를 들고 환하게 웃고 있다.",
+      affirmation: "나는 사랑하는 가족과 함께 세계 곳곳의 아름다움을 여유롭게 누린다.",
+      targetYearBucket: "2Y",
+      deadline: new Date(now + 540 * 86400000).toISOString().split("T")[0],
+      estimated_budget: 12000000,
+      savedAmount: 3000000,
+      primary_media: {
+        id: "sample-m-1",
+        media_type: "image",
+        url: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1000&auto=format&fit=crop&q=80",
+        thumbnail_url: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=400&auto=format&fit=crop&q=80",
+        source: "sample",
+        caption: "스위스 알프스"
+      },
+      media_history: [],
+      created_at: new Date(now).toISOString(),
+      updated_at: new Date(now).toISOString()
+    }),
+    normalizeDream({
+      id: `dream-sample-${now}-2`,
+      category: "HAVE",
+      title: "햇살 가득한 나만의 서재 겸 홈카페",
+      whyNote: "매일 아침 영감을 얻고 차분히 하루를 설계하는 공간이 필요하다",
+      vivid_description: "원목 책상 위로 아침 햇살이 비추고, 은은한 커피 향과 함께 내가 좋아하는 책들에 둘러싸여 있다.",
+      affirmation: "나의 공간은 날마다 풍요로운 아이디어와 평온으로 가득하다.",
+      targetYearBucket: "1Y",
+      deadline: new Date(now + 240 * 86400000).toISOString().split("T")[0],
+      estimated_budget: 5000000,
+      savedAmount: 1500000,
+      primary_media: {
+        id: "sample-m-2",
+        media_type: "image",
+        url: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1000&auto=format&fit=crop&q=80",
+        thumbnail_url: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=400&auto=format&fit=crop&q=80",
+        source: "sample",
+        caption: "따뜻한 서재"
+      },
+      media_history: [],
+      created_at: new Date(now - 1000).toISOString(),
+      updated_at: new Date(now - 1000).toISOString()
+    }),
+    normalizeDream({
+      id: `dream-sample-${now}-3`,
+      category: "BE",
+      title: "누군가의 꿈을 돕는 선한 영향력의 리더",
+      whyNote: "함께 성장하고 서로의 가능성을 믿어주는 삶을 살고 싶다",
+      vivid_description: "나의 경험과 배움을 통해 주변 사람들이 자신감을 얻고 각자의 꿈을 향해 첫걸음을 떼고 있다.",
+      affirmation: "나는 매일 성장하며 주변에 긍정적인 에너지와 희망을 전하는 사람이다.",
+      targetYearBucket: "3Y",
+      deadline: new Date(now + 900 * 86400000).toISOString().split("T")[0],
+      estimated_budget: 0,
+      savedAmount: 0,
+      primary_media: {
+        id: "sample-m-3",
+        media_type: "image",
+        url: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=1000&auto=format&fit=crop&q=80",
+        thumbnail_url: "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=400&auto=format&fit=crop&q=80",
+        source: "sample",
+        caption: "성장과 리더십"
+      },
+      media_history: [],
+      created_at: new Date(now - 2000).toISOString(),
+      updated_at: new Date(now - 2000).toISOString()
+    })
+  ];
+
+  dreams = [...samples, ...dreams];
+  saveDreamsLocally();
+  updateCounts();
+  renderDreams();
+  showToast("예시 꿈 3개가 추가되었습니다! 자유롭게 수정해 보세요 ✨");
+
+  if (currentUser) {
+    try {
+      await Promise.all(samples.map(s => setDoc(doc(db, "users", currentUser.uid, "dreams", s.id), s)));
+    } catch {
+      showToast("일부 클라우드 동기화가 지연되었습니다. 온라인 시 자동 반영됩니다.");
+    }
+  }
+}
+
 // Expose handlers globally for inline onclick templates inside ES module
 window.openDreamModal = openDreamModal;
 window.openMediaModal = openMediaModal;
@@ -2980,6 +3062,7 @@ window.applyInspirationChip = applyInspirationChip;
 window.onPfMonthLegInput = onPfMonthLegInput;
 window.onPfMonthFieldInput = onPfMonthFieldInput;
 window.selectCore10Week = selectCore10Week;
+window.loadSampleDreams = loadSampleDreams;
 
 // Start application
 if (document.readyState === "loading") {

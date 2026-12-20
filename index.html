@@ -6,6 +6,7 @@
   <title>✨ 나의 생생한 꿈보드 (Dream Board)</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#f8fafc" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="꿈보드" />
@@ -203,6 +204,9 @@
           </button>
           <button onclick="window.openDream100Modal()" class="px-5 py-3 rounded-xl bg-slate-100 active:scale-95 hover:bg-slate-200 text-indigo-600 border border-indigo-200 font-semibold text-sm transition">
             꿈 100가지부터 적기
+          </button>
+          <button onclick="window.loadSampleDreams()" class="px-5 py-3 rounded-xl bg-amber-50 active:scale-95 hover:bg-amber-100 text-amber-700 border border-amber-200 font-semibold text-sm transition">
+            ✨ 예시 꿈 3개 체험하기
           </button>
         </div>
       </div>
@@ -1019,6 +1023,6 @@
     };
   </script>
   <!-- Firebase SDKs (Modular v10) -->
-  <script type="module" src="app.js?v=20261210_01"></script>
+  <script type="module" src="app.js?v=20261220_01"></script>
 </body>
 </html>

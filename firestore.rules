@@ -17,6 +17,7 @@ service cloud.firestore {
     //   - created_at: string (optional, 1-100 chars, immutable on update)
     //   - updated_at: string (optional, 1-100 chars)
     //   - myWhy: list (optional, max 10 items)
+    //   - dream100List: list (optional, max 100 items)
     //   - enablePinPlanner: bool (optional)
     //   - monthlySavingCapacity: number (optional, >= 0, <= 1000000000000)
     //   - visualizationStreak: map (optional, max 20 keys)
@@ -163,7 +164,7 @@ service cloud.firestore {
     function isValidUser(data) {
       return hasOnlyAllowedFields([
           'uid', 'email', 'displayName', 'photoURL', 'created_at', 'updated_at',
-          'myWhy', 'enablePinPlanner', 'monthlySavingCapacity', 'visualizationStreak', 'updatedAt'
+          'myWhy', 'dream100List', 'enablePinPlanner', 'monthlySavingCapacity', 'visualizationStreak', 'updatedAt'
         ]) &&
         (!('uid' in data) || (data.uid is string && data.uid == request.auth.uid)) &&
         isValidOptionalString('email', 1, 100) &&
@@ -172,6 +173,7 @@ service cloud.firestore {
         isValidOptionalString('created_at', 1, 100) &&
         isValidOptionalString('updated_at', 1, 100) &&
         (!('myWhy' in data) || (data.myWhy is list && data.myWhy.size() <= 10)) &&
+        (!('dream100List' in data) || (data.dream100List is list && data.dream100List.size() <= 100)) &&
         isValidOptionalBool('enablePinPlanner') &&
         isValidOptionalNumber('monthlySavingCapacity', 0, 1000000000000) &&
         isValidOptionalMap('visualizationStreak', 20) &&

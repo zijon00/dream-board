@@ -4,7 +4,7 @@
   "description": "하고싶은것, 갖고싶은것, 해주고싶은것을 생생하게 기록하고 시각화하는 꿈보드",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#020617",
+  "background_color": "#f8fafc",
   "theme_color": "#7c3aed",
   "icons": [
     {
